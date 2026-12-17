@@ -3,7 +3,7 @@
    ========================================================= */
 const KEY = "melany29_assignments";      // misma clave que la versión anterior
 const MINE = "melany29_mine";
-const WHATSAPP = ""; // número con lada, solo dígitos, ej. 5217221234567
+const WHATSAPP = "527223374426";
 const PIN = "2901";
 const EVENT = new Date("2027-01-23T15:00:00-06:00");
 const ADDRESS = "Av. San Isidro 121, Santa María Atarasquillo, Lerma, Estado de México";
