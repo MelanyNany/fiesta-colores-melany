@@ -284,7 +284,7 @@ h2.title {
 .name {
     font-family: var(--display);
     font-weight: 800;
-    font-size: 160px !important;
+    font-size: clamp(48px, 17vw, 160px);
     line-height: 0.95;
     margin: 0;
     padding: .1em .5em .15em;
@@ -464,12 +464,12 @@ h2.title {
 .countdown {
     display: flex;
     justify-content: center;
-    gap: clamp(10px, 3vw, 26px);
+    gap: clamp(6px, 3vw, 26px);
     flex-wrap: wrap;
 }
 
 .tick {
-    width: clamp(76px, 18vw, 128px);
+    width: clamp(64px, 19vw, 128px);
     aspect-ratio: 1;
     display: grid;
     place-content: center;
@@ -507,13 +507,13 @@ h2.title {
 
 .tick b {
     font-family: var(--display);
-    font-size: clamp(30px, 7vw, 52px);
+    font-size: clamp(24px, 7vw, 52px);
     line-height: 1;
     font-variant-numeric: tabular-nums;
 }
 
 .tick small {
-    font-size: clamp(14px, 2.6vw, 18px)
+    font-size: clamp(12px, 2.6vw, 18px)
 }
 
 /* ---------- Cómo funciona ---------- */
@@ -1248,6 +1248,19 @@ dialog h3,
 }
 
 @media (max-width: 640px) {
+    .hero {
+        min-height: auto;
+        padding-block: 70px 10px
+    }
+
+    .name {
+        padding: .1em .35em .15em
+    }
+
+    .heart {
+        font-size: 34px
+    }
+
     body {
         font-size: 19px
     }
