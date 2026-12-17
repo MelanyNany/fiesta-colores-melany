@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Panel privado · Melany 29</title>
+    <meta name="theme-color" content="#ff2d8a">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Gochi+Hand&family=Yellowtail&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <main>
+        <section class="panel" aria-labelledby="t-admin">
+
+            <h3 id="t-admin">🔒 Panel privado de Melany</h3>
+
+            <form id="login" class="form">
+                <p>Ingresa tu clave para consultar los nombres y colores.</p>
+                <label for="pin">Clave de organizadora</label>
+                <input id="pin" type="password" inputmode="numeric" autocomplete="off">
+                <p class="msg" id="pin-msg" role="status"></p>
+                <button class="btn" type="submit">Ver lista privada</button>
+            </form>
+
+            <div id="private" hidden>
+                <div class="row">
+                    <b id="count"></b>
+                    <span style="flex:1"></span>
+                    <button class="btn small" id="csv" type="button">⬇️ CSV</button>
+                    <button class="btn small danger" id="clear" type="button">Borrar lista</button>
+                </div>
+                <div class="confirm-box" id="confirm" hidden>
+                    ¿Seguro que quieres borrar todos los sorteos?
+                    <div class="row">
+                        <button class="btn small danger" id="clear-yes" type="button">Sí, borrar</button>
+                        <button class="btn small" id="clear-no" type="button">Cancelar</button>
+                    </div>
+                </div>
+                <div class="chips" id="chips" aria-label="Colores disponibles"></div>
+                <p class="help">El número indica los lugares libres de cada color; los tachados ya se llenaron.</p>
+                <div id="list"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="datos.js"></script>
+    <script src="admin.js"></script>
+</body>
+
+</html>

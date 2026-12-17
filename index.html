@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fiesta de Colores · Melany 29</title>
+    <meta name="description"
+        content="¡Estás invitado a la Fiesta de Colores de Melany! Sábado 23 de enero de 2027, 3:00 p. m.">
+    <meta name="theme-color" content="#ff2d8a">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Gochi+Hand&family=Yellowtail&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="corner tl" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="corner tr" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="corner bl" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="corner br" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+    <canvas id="confetti" aria-hidden="true"></canvas>
+
+    <main>
+        <!-- ================= HERO ================= -->
+        <header class="hero" id="inicio">
+            <div class="balloons left" id="balloons-left" aria-hidden="true"></div>
+            <div class="balloons right" id="balloons-right" aria-hidden="true"></div>
+            <div id="drops" aria-hidden="true"></div>
+
+            <div class="hero-inner">
+                <p class="invited rays">¡Estás invitado a la</p>
+                <h1 class="fiesta">FIESTA DE
+                    <span class="sr-only">Colores</span>
+                </h1>
+                <div class="colores" aria-hidden="true" id="colores"></div>
+
+                <p class="celebra">¡Vamos a celebrar mi cumpleaños!</p>
+
+                <div class="name-wrap">
+                    <svg class="heart l" viewBox="0 0 40 36" aria-hidden="true">
+                        <path d="M20 33S3 22 3 11a8.5 8.5 0 0 1 17-2 8.5 8.5 0 0 1 17 2c0 11-17 22-17 22Z" fill="none"
+                            stroke="#1d1a24" stroke-width="3" stroke-linejoin="round" />
+                    </svg>
+                    <h2 class="name brush">Melany</h2>
+                    <svg class="heart r" viewBox="0 0 40 36" aria-hidden="true">
+                        <path d="M20 33S3 22 3 11a8.5 8.5 0 0 1 17-2 8.5 8.5 0 0 1 17 2c0 11-17 22-17 22Z" fill="none"
+                            stroke="#1d1a24" stroke-width="3" stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <br>
+                <div class="age-row">
+                    <span class="brush age">¡29 AÑOS!</span>
+                    <svg class="crown" viewBox="0 0 64 52" aria-hidden="true">
+                        <path d="M6 16 18 30 32 8l14 22 12-14-4 30H10Z" fill="#ffd21f" stroke="#1d1a24" stroke-width="3"
+                            stroke-linejoin="round" />
+                        <circle cx="6" cy="14" r="4" fill="#ff2d8a" stroke="#1d1a24" stroke-width="2.5" />
+                        <circle cx="32" cy="6" r="4" fill="#12b5c9" stroke="#1d1a24" stroke-width="2.5" />
+                        <circle cx="58" cy="14" r="4" fill="#9b3ce0" stroke="#1d1a24" stroke-width="2.5" />
+                        <path d="M12 40h40" stroke="#1d1a24" stroke-width="3" />
+                    </svg>
+                </div>
+
+                <p class="intro">Será una tarde llena de color, buena vibra, risas y mucha diversión. ¡No faltes!</p>
+
+                <a class="scroll-hint" href="#ruleta">🎨 Descubre tu color ↓</a>
+            </div>
+        </header>
+
+        <!-- ================= CUENTA REGRESIVA ================= -->
+        <section class="reveal" aria-labelledby="t-count">
+            <h2 class="title" id="t-count"><span class="brush" style="--c:var(--teal)">Faltan…</span></h2>
+            <div class="countdown" id="countdown">
+                <div class="tick" style="--c:var(--pink)"><b id="cd-d">--</b><small>días</small></div>
+                <div class="tick" style="--c:var(--orange)"><b id="cd-h">--</b><small>horas</small></div>
+                <div class="tick" style="--c:var(--green)"><b id="cd-m">--</b><small>minutos</small></div>
+                <div class="tick" style="--c:var(--purple)"><b id="cd-s">--</b><small>segundos</small></div>
+            </div>
+        </section>
+
+        <!-- ================= CÓMO FUNCIONA ================= -->
+        <section aria-labelledby="t-how">
+            <h2 class="title reveal" id="t-how"><span class="brush" style="--c:var(--pink)">¿Cómo funciona?</span></h2>
+
+            <div class="steps">
+                <article class="step reveal">
+                    <div class="step-head"><span class="num" style="--c:var(--yellow)">1</span><span class="wheel-icon"
+                            aria-hidden="true"></span></div>
+                    <h3>Tu color</h3>
+                    <p>Se te asignará un color al azar. ¡Descubre cuál te toca!</p>
+                    <a class="go" href="#ruleta">Girar la ruleta →</a>
+                    <span class="underline" style="--c:var(--pink)"></span>
+                </article>
+
+                <article class="step reveal">
+                    <div class="step-head"><span class="num" style="--c:var(--teal)">2</span><span class="icon"
+                            aria-hidden="true">👕</span></div>
+                    <h3>Tu outfit</h3>
+                    <p>Ven vestido con prendas o accesorios del color que te haya tocado.</p>
+                    <span class="underline" style="--c:var(--teal)"></span>
+                </article>
+
+                <article class="step reveal">
+                    <div class="step-head"><span class="num" style="--c:var(--purple)">3</span><span class="icon"
+                            aria-hidden="true">🧁</span></div>
+                    <h3>Tu tributo</h3>
+                    <p>Trae algún alimento, botana o bebida que sea del color que te tocó (para compartir).</p>
+                    <span class="underline" style="--c:var(--blue)"></span>
+                </article>
+
+                <article class="step reveal">
+                    <div class="step-head"><span class="num" style="--c:var(--pink)">4</span><span class="icon"
+                            aria-hidden="true">🎉</span></div>
+                    <h3>A divertirse</h3>
+                    <p>¡Prepárate para compartir, jugar, bailar y disfrutar de una fiesta llena de colores!</p>
+                    <span class="underline" style="--c:var(--pink)"></span>
+                </article>
+            </div>
+
+            <div class="brush drink reveal">
+                <span class="cup" aria-hidden="true">🥤</span>
+                <b>Trae tu bebida</b>
+                <span>Lleva tu bebida que gustes para disfrutar de la fiesta.</span>
+            </div>
+        </section>
+
+        <!-- ================= RULETA ================= -->
+        <section id="ruleta" aria-labelledby="t-wheel">
+            <h2 class="title reveal" id="t-wheel"><span class="brush" style="--c:var(--purple)">¡Gira y descubre tu
+                    color!</span></h2>
+
+            <div class="roulette reveal">
+                <div class="wheel-box" id="wheel-box">
+                    <svg class="pointer" viewBox="0 0 44 52" aria-hidden="true">
+                        <path d="M22 50 4 14A18 18 0 1 1 40 14Z" fill="#ff2d8a" stroke="#1d1a24" stroke-width="3"
+                            stroke-linejoin="round" />
+                        <circle cx="22" cy="17" r="6" fill="#fff" stroke="#1d1a24" stroke-width="2.5" />
+                    </svg>
+                    <svg id="wheel" viewBox="0 0 300 300" role="img" aria-label="Ruleta de colores"></svg>
+                    <button class="hub" id="hub" type="button" aria-label="Girar la ruleta">GIRA</button>
+                </div>
+
+                <div class="form">
+                    <form id="spin-form" novalidate>
+                        <label for="guest">Escribe tu nombre</label>
+                        <input id="guest" maxlength="50" autocomplete="name" placeholder="Ej. Ana López">
+                        <button class="btn primary" id="spin" type="submit">🎡 ¡Sortear mi color!</button>
+                    </form>
+                    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+
+                    <div class="result" id="result" hidden>
+                        <div>¡Tu color es!</div>
+                        <div class="swatch" id="swatch"></div>
+                        <strong id="color-name"></strong>
+                        <p id="tip"></p>
+                        <a class="btn small" id="share" target="_blank" rel="noopener">✅ Confirmar asistencia con mi color</a>
+                        <button class="btn small" id="respin" type="button" hidden>🔁 No me gustó, girar otra vez</button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= DETALLES ================= -->
+        <section aria-label="Fecha, hora y lugar">
+            <div class="details">
+                <div class="detail reveal">
+                    <div class="detail-head">
+                        <svg viewBox="0 0 56 56" aria-hidden="true">
+                            <rect x="5" y="10" width="46" height="40" rx="7" fill="#fff" stroke="#1d1a24"
+                                stroke-width="3" />
+                            <path d="M5 22h46" stroke="#1d1a24" stroke-width="3" />
+                            <path d="M17 5v10M39 5v10" stroke="#1d1a24" stroke-width="3" stroke-linecap="round" />
+                            <path d="M28 43s-8-5-8-10a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5-8 10-8 10Z" fill="#ff2d8a" />
+                        </svg>
+                        <span class="brush" style="--c:var(--pink)">Fecha</span>
+                    </div>
+                    <p class="val">Sábado<br>23 de enero<br>de 2027</p>
+                    <div class="actions">
+                        <a class="btn small" id="gcal" target="_blank" rel="noopener">📅 Google Calendar</a>
+                        <button class="btn small" id="ics" type="button">⬇️ .ics</button>
+                    </div>
+                </div>
+
+                <div class="detail reveal">
+                    <div class="detail-head">
+                        <svg viewBox="0 0 56 56" aria-hidden="true">
+                            <circle cx="28" cy="30" r="22" fill="#fff" stroke="#1d1a24" stroke-width="3.5" />
+                            <path id="clock-hand-h" d="M28 30h9" stroke="#1d1a24" stroke-width="3.5"
+                                stroke-linecap="round" />
+                            <path id="clock-hand-m" d="M28 30V15" stroke="#1d1a24" stroke-width="3"
+                                stroke-linecap="round" />
+                            <circle cx="28" cy="30" r="2.5" fill="#1d1a24" />
+                        </svg>
+                        <span class="brush" style="--c:var(--green)">Hora</span>
+                    </div>
+                    <p class="val">3:00 p. m.</p>
+                </div>
+
+                <div class="detail reveal">
+                    <div class="detail-head">
+                        <svg class="pin-svg" viewBox="0 0 56 56" aria-hidden="true">
+                            <path d="M28 52S10 33 10 21a18 18 0 0 1 36 0c0 12-18 31-18 31Z" fill="#fff" stroke="#1d1a24"
+                                stroke-width="3.5" stroke-linejoin="round" />
+                            <circle cx="28" cy="21" r="7" fill="#9b3ce0" stroke="#1d1a24" stroke-width="3" />
+                        </svg>
+                        <span class="brush" style="--c:var(--purple)">Lugar</span>
+                    </div>
+                    <p class="val">Av. San Isidro #121,<br>Santa María Atrasquillo.</p>
+                    <div class="actions">
+                        <a class="btn small" id="maps" target="_blank" rel="noopener">🗺️ Cómo llegar</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CIERRE ================= -->
+        <section class="finale reveal">
+            <span class="brush winner">¡Que gane el color más creativo!</span>
+            <br>
+            <p class="espero">¡Te espero!</p>
+            <svg class="big-heart" id="big-heart" viewBox="0 0 40 36" role="button" tabindex="0"
+                aria-label="Lanzar confeti">
+                <path d="M20 33S3 22 3 11a8.5 8.5 0 0 1 17-2 8.5 8.5 0 0 1 17 2c0 11-17 22-17 22Z" fill="#ff2d8a"
+                    stroke="#1d1a24" stroke-width="3" stroke-linejoin="round" />
+            </svg>
+        </section>
+    </main>
+
+    <footer>
+        Fiesta de Colores · Melany 29 🌈
+    </footer>
+
+    <script src="datos.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
