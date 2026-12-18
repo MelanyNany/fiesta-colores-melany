@@ -161,11 +161,11 @@ const findGuest = name => data.find(x => x.name.toLowerCase() === name.toLowerCa
 const spinsLeft = name => { const g = findGuest(name); return g ? MAX_SPINS - (g.spins || 1) : MAX_SPINS };
 let currentName = "";
 
-function showResult(name, c, fresh) {
+function showResult(name, c, fresh, left = spinsLeft(name)) {
     const box = $("result");
     box.hidden = false;
     currentName = name;
-    $("respin").hidden = spinsLeft(name) <= 0;
+    $("respin").hidden = left <= 0;
     box.style.setProperty("--mine", solid(c));
     box.style.animation = "none"; box.offsetHeight; box.style.animation = "";
     $("swatch").style.background = cssColor(c);
@@ -180,7 +180,7 @@ function showResult(name, c, fresh) {
     }
 }
 
-let rotation = 0, busy = false;
+let rotation = 0, busy = false, cargado = false;
 function setMsg(t) { $("msg").textContent = t }
 
 function spin(e) {
@@ -188,6 +188,7 @@ function spin(e) {
     if (busy) return;
     const name = $("guest").value.trim().replace(/\s+/g, " ");
     if (!name) { setMsg("✏️ Primero escribe tu nombre."); $("guest").focus(); return }
+    if (!cargado) { setMsg("⏳ Cargando la ruleta, intenta en un momento…"); return }
 
     const existing = findGuest(name);
     if (existing) {
@@ -224,33 +225,46 @@ function runSpin(name, existing) {
     rotation += 360 * 6 + delta;
     $("wheel").style.transform = `rotate(${rotation}deg)`;
 
-    setTimeout(() => {
-        if (existing) Object.assign(existing, { color: chosen[0], spins: (existing.spins || 1) + 1, at: new Date().toISOString() });
-        else data.push({ name, color: chosen[0], spins: 1, at: new Date().toISOString() });
-        store.set(KEY, data);
-        store.set(MINE, { name, color: chosen[0] });
+    const saved = window.nube.guardar(name, chosen[0]).then(() => null, err => err);
+    const spun = new Promise(r => setTimeout(r, reduced ? 50 : 5100));
+
+    Promise.all([saved, spun]).then(([err]) => {
         $("wheel-box").classList.remove("spinning");
-        buildWheel();
-        setMsg(spinsLeft(name) > 0 ? `¡Listo, ${name}! 🎉 Si no te gusta, puedes girar una vez más.` : `¡${name}, este es tu color final! 🎉`);
-        showResult(name, chosen, true);
-        $("guest").value = "";
         busy = false;
         $("spin").disabled = $("hub").disabled = $("respin").disabled = false;
-    }, reduced ? 50 : 5100);
+        if (err) {
+            setMsg(err.message === "sin-giros"
+                ? "Ya usaste tus 2 giros 🙈"
+                : "⚠️ No se pudo guardar tu color. Revisa tu internet e intenta de nuevo.");
+            return;
+        }
+        const left = existing ? 0 : MAX_SPINS - 1;
+        store.set(MINE, { name, color: chosen[0] });
+        setMsg(left > 0 ? `¡Listo, ${name}! 🎉 Si no te gusta, puedes girar una vez más.` : `¡${name}, este es tu color final! 🎉`);
+        showResult(name, chosen, true, left);
+        $("guest").value = "";
+    });
 }
 $("spin-form").addEventListener("submit", spin);
 $("hub").addEventListener("click", spin);
 $("respin").addEventListener("click", respin);
 
 buildWheel();
-const mine = store.get(MINE, null);
-if (mine) {
-    const c = colors.find(z => z[0] === mine.color);
-    if (c && data.some(x => x.color === mine.color)) {
-        setMsg(`¡Hola de nuevo, ${mine.name}! Este es tu color:`);
-        showResult(mine.name, c, false);
-    }
+
+function saludar() {
+    const mine = store.get(MINE, null);
+    const g = mine && findGuest(mine.name);
+    const c = g && colors.find(z => z[0] === g.color);
+    if (!c) return;
+    setMsg(`¡Hola de nuevo, ${g.name}! Este es tu color:`);
+    showResult(g.name, c, false);
 }
+
+alConectar(() => window.nube.escuchar(lista => {
+    data = lista;
+    buildWheel();
+    if (!cargado) { cargado = true; saludar() }
+}, () => setMsg("⚠️ No se pudo conectar con la ruleta. Revisa tu internet y recarga la página.")));
 
 /* =========================================================
    Calendario y mapa

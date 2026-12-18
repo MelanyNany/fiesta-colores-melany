@@ -35,14 +35,7 @@
                     <b id="count"></b>
                     <span style="flex:1"></span>
                     <button class="btn small" id="csv" type="button">⬇️ CSV</button>
-                    <button class="btn small danger" id="clear" type="button">Borrar lista</button>
-                </div>
-                <div class="confirm-box" id="confirm" hidden>
-                    ¿Seguro que quieres borrar todos los sorteos?
-                    <div class="row">
-                        <button class="btn small danger" id="clear-yes" type="button">Sí, borrar</button>
-                        <button class="btn small" id="clear-no" type="button">Cancelar</button>
-                    </div>
+                    <a class="btn small" href="https://console.firebase.google.com/project/proyectos-f9fa7/firestore" target="_blank" rel="noopener">🗂️ Editar en Firebase</a>
                 </div>
                 <div class="chips" id="chips" aria-label="Colores disponibles"></div>
                 <p class="help">El número indica los lugares libres de cada color; los tachados ya se llenaron.</p>
@@ -52,6 +45,7 @@
     </main>
 
     <script src="datos.js"></script>
+    <script type="module" src="nube.js"></script>
     <script src="admin.js"></script>
 </body>
 

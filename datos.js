@@ -1,7 +1,6 @@
 /* =========================================================
    Datos
    ========================================================= */
-const KEY = "melany29_assignments";      // misma clave que la versión anterior
 const MINE = "melany29_mine";
 const WHATSAPP = "527223374426";
 const PIN = "2901";
@@ -38,8 +37,12 @@ const store = {
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch { } },
     del(k) { try { localStorage.removeItem(k) } catch { } }
 };
-let data = store.get(KEY, []);
-if (!Array.isArray(data)) data = [];
+let data = [];
+
+function alConectar(fn) {
+    if (window.nube) fn();
+    else addEventListener("nube-lista", fn, { once: true });
+}
 
 const MAX_PER_COLOR = 3;
 const uses = name => data.filter(x => x.color === name).length;

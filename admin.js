@@ -43,15 +43,12 @@ function renderList() {
 }
 
 $("csv").onclick = () => {
-    const csv = "Nombre,Color\n" + data.map(x => '"' + x.name.replaceAll('"', '""') + '","' + x.color + '"').join("\n");
+    const csv = "Nombre,Color,Giros,Fecha\n" + data.map(x => '"' + x.name.replaceAll('"', '""') + '","' + x.color + '",' + (x.spins || 1) + ',"' + (x.at ? x.at.toLocaleString("es-MX") : "") + '"').join("\n");
     download(csv, "invitados-melany-colores.csv", "text/csv");
 };
-$("clear").onclick = () => { $("confirm").hidden = false };
-$("clear-no").onclick = () => { $("confirm").hidden = true };
-$("clear-yes").onclick = () => {
-    data = []; store.set(KEY, data); store.del(MINE);
-    $("confirm").hidden = true;
-    renderChips(); renderList();
-};
+alConectar(() => window.nube.escuchar(lista => {
+    data = lista;
+    if (!$("private").hidden) { renderChips(); renderList() }
+}, () => { $("count").textContent = "⚠️ No se pudo conectar con Firebase." }));
 
 $("pin").focus();
