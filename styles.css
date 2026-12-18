@@ -284,7 +284,7 @@ h2.title {
 .name {
     font-family: var(--display);
     font-weight: 800;
-    font-size: clamp(48px, 17vw, 160px);
+    font-size: clamp(48px, 17vw, 160px) !important;
     line-height: 0.95;
     margin: 0;
     padding: .1em .5em .15em;
