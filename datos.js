@@ -1,7 +1,6 @@
 /* =========================================================
    Datos
    ========================================================= */
-const MINE = "melany29_mine";
 const WHATSAPP = "527223374426";
 const PIN = "2901";
 const EVENT = new Date("2027-01-23T15:00:00-06:00");
@@ -32,11 +31,6 @@ const solid = c => c[1].startsWith("url") ? "#ff2d8a" : c[1];
 const palette = ["#ff2d8a", "#ff8a1f", "#ffd21f", "#6cc829", "#12b5c9", "#2f7ff0", "#9b3ce0"];
 
 const $ = id => document.getElementById(id);
-const store = {
-    get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } },
-    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch { } },
-    del(k) { try { localStorage.removeItem(k) } catch { } }
-};
 let data = [];
 
 function alConectar(fn) {

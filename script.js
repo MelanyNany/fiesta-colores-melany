@@ -194,8 +194,11 @@ function spin(e) {
     if (existing) {
         const c = colors.find(z => z[0] === existing.color);
         const left = spinsLeft(existing.name);
-        setMsg(left > 0 ? `¡${existing.name}, ya tienes color! Si no te gusta, te queda ${left} giro más 👇` : `¡${existing.name}, este es tu color final! 👇`);
+        setMsg(left > 0
+            ? `📝 "${existing.name}" ya está registrado. Este es su color; si no le gusta, puede girar una vez más 👇`
+            : `📝 "${existing.name}" ya está registrado y este es su color final 👇`);
         if (c) showResult(existing.name, c, false);
+        $("guest").value = "";
         return;
     }
     runSpin(name, null);
@@ -239,7 +242,6 @@ function runSpin(name, existing) {
             return;
         }
         const left = existing ? 0 : MAX_SPINS - 1;
-        store.set(MINE, { name, color: chosen[0] });
         setMsg(left > 0 ? `¡Listo, ${name}! 🎉 Si no te gusta, puedes girar una vez más.` : `¡${name}, este es tu color final! 🎉`);
         showResult(name, chosen, true, left);
         $("guest").value = "";
@@ -251,19 +253,10 @@ $("respin").addEventListener("click", respin);
 
 buildWheel();
 
-function saludar() {
-    const mine = store.get(MINE, null);
-    const g = mine && findGuest(mine.name);
-    const c = g && colors.find(z => z[0] === g.color);
-    if (!c) return;
-    setMsg(`¡Hola de nuevo, ${g.name}! Este es tu color:`);
-    showResult(g.name, c, false);
-}
-
 alConectar(() => window.nube.escuchar(lista => {
     data = lista;
     buildWheel();
-    if (!cargado) { cargado = true; saludar() }
+    cargado = true;
 }, () => setMsg("⚠️ No se pudo conectar con la ruleta. Revisa tu internet y recarga la página.")));
 
 /* =========================================================

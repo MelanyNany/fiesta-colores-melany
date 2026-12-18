@@ -14,7 +14,7 @@
         href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Gochi+Hand&family=Yellowtail&display=swap"
         rel="stylesheet">
 
-    <link rel="stylesheet" href="styles.css?v=5">
+    <link rel="stylesheet" href="styles.css?v=6">
 </head>
 
 <body>
@@ -150,6 +150,7 @@
                         <input id="guest" maxlength="50" autocomplete="name" placeholder="Ej. Ana López">
                         <button class="btn primary" id="spin" type="submit">🎡 ¡Sortear mi color!</button>
                     </form>
+                    <p class="help">⚠️ Solo tienes <b>2 intentos</b>: si no te gusta tu primer color, puedes girar una vez más, pero el segundo es definitivo.</p>
                     <p class="msg" id="msg" role="status" aria-live="polite"></p>
 
                     <div class="result" id="result" hidden>
@@ -158,7 +159,7 @@
                         <strong id="color-name"></strong>
                         <p id="tip"></p>
                         <a class="btn small" id="share" target="_blank" rel="noopener">✅ Confirmar asistencia con mi color</a>
-                        <button class="btn small" id="respin" type="button" hidden>🔁 No me gustó, girar otra vez</button>
+                        <button class="btn small" id="respin" type="button" hidden>🔁 No me gustó, girar otra vez (último intento)</button>
                     </div>
 
                 </div>
@@ -235,9 +236,9 @@
         Fiesta de Colores · Melany 29 🌈
     </footer>
 
-    <script src="datos.js?v=5"></script>
-    <script type="module" src="nube.js?v=5"></script>
-    <script src="script.js?v=5"></script>
+    <script src="datos.js?v=6"></script>
+    <script type="module" src="nube.js?v=6"></script>
+    <script src="script.js?v=6"></script>
 </body>
 
 </html>
