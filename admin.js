@@ -38,6 +38,15 @@ function renderList() {
         const color = document.createElement("small");
         color.textContent = x.color;
         row.append(dot, name, color);
+        if (user) {
+            const del = document.createElement("button");
+            del.type = "button";
+            del.className = "del";
+            del.textContent = "×";
+            del.title = del.ariaLabel = "Borrar a " + x.name;
+            del.onclick = () => borrarUno(x);
+            row.append(del);
+        }
         list.append(row);
     });
 }
@@ -46,6 +55,36 @@ $("csv").onclick = () => {
     const csv = "Nombre,Color,Giros,Fecha\n" + data.map(x => '"' + x.name.replaceAll('"', '""') + '","' + x.color + '",' + (x.spins || 1) + ',"' + (x.at ? x.at.toLocaleString("es-MX") : "") + '"').join("\n");
     download(csv, "invitados-melany-colores.csv", "text/csv");
 };
+let user = null;
+const adminMsg = t => { $("admin-msg").textContent = t };
+const fallo = err => adminMsg(err?.code === "permission-denied"
+    ? "⛔ Esta cuenta de Google no tiene permiso para borrar."
+    : "⚠️ No se pudo borrar. Revisa tu internet e intenta de nuevo.");
+
+function borrarUno(x) {
+    if (!confirm(`¿Borrar a ${x.name} (${x.color})?`)) return;
+    window.nube.borrar(x.id).then(() => adminMsg(`Se borró a ${x.name}.`), fallo);
+}
+
+$("clear-all").onclick = () => {
+    if (!data.length) return;
+    if (!confirm(`¿Seguro que quieres borrar los ${data.length} giros? No se puede deshacer.`)) return;
+    window.nube.borrarTodos().then(() => adminMsg("Se borraron todos los giros."), fallo);
+};
+$("google").onclick = () => window.nube.entrar().catch(err => {
+    if (err?.code !== "auth/popup-closed-by-user") adminMsg("⚠️ No se pudo iniciar sesión: " + (err?.code || err));
+});
+$("logout").onclick = () => window.nube.salir();
+
+alConectar(() => window.nube.usuario(u => {
+    user = u;
+    $("google").hidden = !!u;
+    $("logout").hidden = $("clear-all").hidden = !u;
+    $("who").textContent = u ? u.email : "";
+    adminMsg("");
+    renderList();
+}));
+
 alConectar(() => window.nube.escuchar(lista => {
     data = lista;
     if (!$("private").hidden) { renderChips(); renderList() }

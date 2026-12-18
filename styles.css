@@ -1118,6 +1118,16 @@ dialog h3,
     overflow-wrap: anywhere
 }
 
+.guest .del {
+    border: 0;
+    background: none;
+    color: #b3123b;
+    font-size: 26px;
+    line-height: 1;
+    padding: 0 6px;
+    cursor: pointer;
+}
+
 .guest small {
     color: var(--muted)
 }

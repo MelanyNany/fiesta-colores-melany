@@ -1,5 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, collection, doc, onSnapshot, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, doc, onSnapshot, runTransaction, serverTimestamp, deleteDoc, getDocs, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const app = initializeApp({
     apiKey: "AIzaSyBDBOcMPWfpJ80POo2Di1u1y8QCim1rZW0",
@@ -11,6 +12,7 @@ const app = initializeApp({
 });
 const db = getFirestore(app);
 const giros = collection(db, "giros");
+const auth = getAuth(app);
 // El prefijo evita ids inválidos como "." o ".."
 const idDe = name => "g_" + encodeURIComponent(name.toLowerCase());
 
@@ -19,7 +21,7 @@ window.nube = {
         return onSnapshot(giros, snap => {
             const lista = snap.docs.map(d => {
                 const x = d.data();
-                return { name: x.name, color: x.color, spins: x.spins, at: x.at?.toDate?.() || null };
+                return { id: d.id, name: x.name, color: x.color, spins: x.spins, at: x.at?.toDate?.() || null };
             });
             lista.sort((a, b) => (a.at || 0) - (b.at || 0));
             onData(lista);
@@ -37,6 +39,16 @@ window.nube = {
             if (x.spins >= 2) throw new Error("sin-giros");
             tx.set(ref, { name: x.name, color, spins: 2, at: serverTimestamp() });
         });
+    },
+    usuario: cb => onAuthStateChanged(auth, cb),
+    entrar: () => signInWithPopup(auth, new GoogleAuthProvider()),
+    salir: () => signOut(auth),
+    borrar: id => deleteDoc(doc(giros, id)),
+    async borrarTodos() {
+        const snap = await getDocs(giros);
+        const batch = writeBatch(db);
+        snap.forEach(d => batch.delete(d.ref));
+        await batch.commit();
     }
 };
 window.dispatchEvent(new Event("nube-lista"));
