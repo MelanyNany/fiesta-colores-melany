@@ -23,6 +23,11 @@ const colors = [
     ["Fucsia", "#d81b75", "Gomitas, pitaya o dulces fucsia."],
     ["Lila", "#b99ae8", "Dulces, cupcakes o postres lilas."],
     ["Coral", "#ff796c", "Fruta, salmón o bebidas coral."],
+    ["Azul marino", "#1e3a8a", "Arándanos, uvas o dulces azul oscuro."],
+    ["Vino", "#7f1d3f", "Cerezas, frambuesas o bebidas de jamaica."],
+    ["Verde limón", "#a3e635", "Limones, uvas verdes o gomitas verdes."],
+    ["Gris", "#6b7280", "Galletas, dulces o botanas en empaque gris."],
+    ["Beige", "#e8d5b0", "Pan, galletas de vainilla o cacahuates."],
     ["Arcoíris", "url(#rainbow)", "¡Algo con muchos colores! Skittles, fruta picada, confeti…"]
 ];
 const RAINBOW_CSS = "conic-gradient(#ef4444,#f97316,#facc15,#22a447,#2588df,#8b5cf6,#ec4899,#ef4444)";
@@ -38,7 +43,7 @@ function alConectar(fn) {
     else addEventListener("nube-lista", fn, { once: true });
 }
 
-const MAX_PER_COLOR = 3;
+const MAX_PER_COLOR = 4;
 const uses = name => data.filter(x => x.color === name).length;
 const isFull = name => uses(name) >= MAX_PER_COLOR;
 

@@ -27,17 +27,21 @@ function renderList() {
     list.innerHTML = "";
     $("count").textContent = `${data.length} de ${colors.length * MAX_PER_COLOR} lugares asignados`;
     if (!data.length) { list.textContent = "Todavía no hay sorteos."; return }
+    const cell = (tag, text) => { const el = document.createElement(tag); el.textContent = text; return el };
+    const table = document.createElement("table");
+    table.className = "guests";
+    const head = document.createElement("tr");
+    head.append(cell("th", "Nombre"), cell("th", "Color"), cell("th", "Intento"));
+    if (user) head.append(cell("th", ""));
+    table.append(head);
     data.forEach(x => {
         const c = colors.find(z => z[0] === x.color);
-        const row = document.createElement("div");
-        row.className = "guest";
+        const row = document.createElement("tr");
+        const color = cell("td", x.color);
         const dot = document.createElement("i");
         dot.style.background = c ? cssColor(c) : "#ccc";
-        const name = document.createElement("span");
-        name.textContent = x.name;
-        const color = document.createElement("small");
-        color.textContent = x.color;
-        row.append(dot, name, color);
+        color.prepend(dot);
+        row.append(cell("td", x.name), color, cell("td", x.spins === 2 ? "2º" : "1º"));
         if (user) {
             const del = document.createElement("button");
             del.type = "button";
@@ -45,14 +49,17 @@ function renderList() {
             del.textContent = "×";
             del.title = del.ariaLabel = "Borrar a " + x.name;
             del.onclick = () => borrarUno(x);
-            row.append(del);
+            const td = document.createElement("td");
+            td.append(del);
+            row.append(td);
         }
-        list.append(row);
+        table.append(row);
     });
+    list.append(table);
 }
 
 $("csv").onclick = () => {
-    const csv = "Nombre,Color,Giros,Fecha\n" + data.map(x => '"' + x.name.replaceAll('"', '""') + '","' + x.color + '",' + (x.spins || 1) + ',"' + (x.at ? x.at.toLocaleString("es-MX") : "") + '"').join("\n");
+    const csv = "Nombre,Color,Intento,Fecha\n" + data.map(x => '"' + x.name.replaceAll('"', '""') + '","' + x.color + '",' + (x.spins || 1) + ',"' + (x.at ? x.at.toLocaleString("es-MX") : "") + '"').join("\n");
     download(csv, "invitados-melany-colores.csv", "text/csv");
 };
 let user = null;

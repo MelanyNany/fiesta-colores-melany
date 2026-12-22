@@ -1118,6 +1118,46 @@ dialog h3,
     overflow-wrap: anywhere
 }
 
+.guests {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+
+.guests th {
+    font-family: var(--display);
+    font-size: 16px;
+    text-align: left;
+    padding: 6px 4px;
+    border-bottom: 3px solid var(--ink);
+}
+
+.guests td {
+    padding: 8px 4px;
+    border-bottom: 2px dashed #0001;
+    overflow-wrap: anywhere;
+}
+
+.guests td:nth-child(2) {
+    white-space: nowrap;
+}
+
+.guests td:nth-child(3),
+.guests th:nth-child(3) {
+    text-align: center;
+}
+
+.guests i {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    margin-right: 6px;
+    vertical-align: -2px;
+    border-radius: 50%;
+    border: 1px solid #0002;
+}
+
+.guests .del,
 .guest .del {
     border: 0;
     background: none;
