@@ -19,6 +19,10 @@
     box-sizing: border-box
 }
 
+[hidden] {
+    display: none !important
+}
+
 html {
     scroll-behavior: smooth
 }
@@ -635,6 +639,78 @@ h2.title {
     font-family: var(--display);
     font-weight: 800;
     font-size: clamp(26px, 4vw, 36px);
+}
+
+/* ---------- Inspiración ---------- */
+.insp-intro {
+    text-align: center;
+    margin: -12px 0 24px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 340px));
+    justify-content: center;
+    align-items: start;
+    gap: 18px;
+}
+
+.shot {
+    display: block;
+    width: 100%;
+    margin: 0 0 16px;
+    padding: 8px 8px 10px;
+    background: #fff;
+    border: 3px solid var(--ink);
+    border-radius: 18px;
+    box-shadow: 5px 5px 0 var(--ink);
+    cursor: zoom-in;
+    transform: rotate(var(--r));
+    transition: transform .2s;
+    break-inside: avoid;
+    font: inherit;
+    color: var(--ink);
+}
+
+.shot:hover {
+    transform: rotate(0) scale(1.03)
+}
+
+.shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+}
+
+.shot span {
+    display: block;
+    margin-top: 6px;
+    font-size: 17px;
+    text-align: center;
+}
+
+dialog.photo {
+    width: auto;
+    max-width: min(92vw, 900px);
+    padding: 12px;
+}
+
+.photo img {
+    display: block;
+    max-width: 100%;
+    max-height: 80vh;
+    margin: auto;
+    border-radius: 14px;
+}
+
+.photo p {
+    text-align: center;
+    margin: 8px 0 0;
+}
+
+.photo p:empty {
+    display: none
 }
 
 /* ---------- Ruleta ---------- */

@@ -43,6 +43,14 @@ function alConectar(fn) {
     else addEventListener("nube-lista", fn, { once: true });
 }
 
+// Fotos de la sección "Inspiración": ["img/archivo.jpg", "texto opcional debajo de la foto"]
+const INSPIRACION = [
+    ["img/images.jpeg", "Outfit y tributo del mismo color"],
+    ["img/images-2.jpeg", "¡Así se ve cuando todos llegan de su color!"],
+    ["img/images-3.jpeg", "La mesa llena de tributos de colores"],
+    ["img/images-4.jpeg", "Botanas, dulces y bebidas de cada color"],
+];
+
 const MAX_PER_COLOR = 4;
 const uses = name => data.filter(x => x.color === name).length;
 const isFull = name => uses(name) >= MAX_PER_COLOR;

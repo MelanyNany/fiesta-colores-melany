@@ -14,7 +14,7 @@
         href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Gochi+Hand&family=Yellowtail&display=swap"
         rel="stylesheet">
 
-    <link rel="stylesheet" href="styles.css?v=8">
+    <link rel="stylesheet" href="styles.css?v=9">
 </head>
 
 <body>
@@ -99,6 +99,7 @@
                             aria-hidden="true">👕</span></div>
                     <h3>Tu outfit</h3>
                     <p>Ven vestido con prendas o accesorios del color que te haya tocado.</p>
+                    <a class="go ideas" href="#inspiracion">Checa ideas →</a>
                     <span class="underline" style="--c:var(--teal)"></span>
                 </article>
 
@@ -107,6 +108,7 @@
                             aria-hidden="true">🧁</span></div>
                     <h3>Tu tributo</h3>
                     <p>Trae algún alimento, botana o bebida que sea del color que te tocó (para compartir).</p>
+                    <a class="go ideas" href="#inspiracion">Checa ideas →</a>
                     <span class="underline" style="--c:var(--blue)"></span>
                 </article>
 
@@ -124,6 +126,14 @@
                 <b>Trae tu bebida</b>
                 <span>Lleva tu bebida que gustes para disfrutar de la fiesta.</span>
             </div>
+        </section>
+
+        <!-- ================= INSPIRACIÓN ================= -->
+        <section id="inspiracion" aria-labelledby="t-insp" hidden>
+            <h2 class="title reveal" id="t-insp"><span class="brush" style="--c:var(--orange)">Inspiración</span></h2>
+            <p class="insp-intro reveal">Ideas de outfits y tributos para que te inspires 💡</p>
+            <div class="gallery" id="gallery"></div>
+            <p style="text-align:center;margin-top:24px"><button class="btn small" id="hide-ideas" type="button">Ocultar ideas ↑</button></p>
         </section>
 
         <!-- ================= RULETA ================= -->
@@ -235,9 +245,15 @@
         Fiesta de Colores · Melany 29 🌈
     </footer>
 
-    <script src="datos.js?v=8"></script>
-    <script type="module" src="nube.js?v=8"></script>
-    <script src="script.js?v=8"></script>
+    <dialog id="photo" class="photo" aria-label="Foto de inspiración">
+        <button class="close" type="button" aria-label="Cerrar">×</button>
+        <img id="photo-img" alt="">
+        <p id="photo-cap"></p>
+    </dialog>
+
+    <script src="datos.js?v=9"></script>
+    <script type="module" src="nube.js?v=9"></script>
+    <script src="script.js?v=9"></script>
 </body>
 
 </html>

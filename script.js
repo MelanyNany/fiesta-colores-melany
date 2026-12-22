@@ -39,7 +39,7 @@ function loop() {
 
 /* Salpicadura de pintura al tocar el fondo */
 document.addEventListener("pointerdown", e => {
-    if (reduced || e.target.closest("button,a,input,dialog,.balloon,.colores,.step,.roulette,.big-heart")) return;
+    if (reduced || e.target.closest("button,a,input,dialog,.gallery,.balloon,.colores,.step,.roulette,.big-heart")) return;
     const s = document.createElement("span");
     s.className = "splat";
     s.style.left = e.pageX + "px";
@@ -288,6 +288,49 @@ function heartBurst() {
 }
 $("big-heart").addEventListener("click", heartBurst);
 $("big-heart").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); heartBurst() } });
+
+/* =========================================================
+   Inspiración
+   ========================================================= */
+document.querySelectorAll(".ideas").forEach(a => {
+    a.hidden = !INSPIRACION.length;
+    a.addEventListener("click", e => {
+        e.preventDefault();
+        $("inspiracion").hidden = false;
+        $("inspiracion").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+    });
+});
+$("hide-ideas").onclick = () => {
+    $("inspiracion").hidden = true;
+    document.querySelector(".steps").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+};
+if (INSPIRACION.length) {
+    INSPIRACION.forEach(([src, caption = ""], i) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "shot";
+        card.style.setProperty("--r", (i % 2 ? 2 : -2) + "deg");
+        const img = new Image();
+        img.src = src;
+        img.alt = caption || "Idea de inspiración";
+        img.loading = "lazy";
+        img.onerror = () => card.remove();
+        card.append(img);
+        if (caption) {
+            const cap = document.createElement("span");
+            cap.textContent = caption;
+            card.append(cap);
+        }
+        card.onclick = () => {
+            $("photo-img").src = src;
+            $("photo-img").alt = img.alt;
+            $("photo-cap").textContent = caption;
+            $("photo").showModal();
+        };
+        $("gallery").append(card);
+    });
+}
+$("photo").addEventListener("click", () => $("photo").close());
 
 /* =========================================================
    Animación al hacer scroll
