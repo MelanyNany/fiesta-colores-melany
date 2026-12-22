@@ -372,33 +372,6 @@ h2.title {
     max-width: 560px;
 }
 
-.scroll-hint {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 28px;
-    font-family: var(--display);
-    font-weight: 700;
-    color: var(--ink);
-    text-decoration: none;
-    padding: 10px 22px;
-    border: 3px solid var(--ink);
-    border-radius: 999px;
-    background: #fff;
-    box-shadow: 4px 4px 0 var(--ink);
-    transition: transform .15s, box-shadow .15s;
-}
-
-.scroll-hint:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0 var(--ink)
-}
-
-.scroll-hint:active {
-    transform: translate(2px, 2px);
-    box-shadow: 2px 2px 0 var(--ink)
-}
-
 /* globos */
 .balloons {
     position: absolute;
