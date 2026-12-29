@@ -166,6 +166,8 @@ function showResult(name, c, fresh, left = spinsLeft(name)) {
     box.hidden = false;
     currentName = name;
     $("respin").hidden = left <= 0;
+    if (matchMedia("(max-width: 860px)").matches)
+        box.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
     box.style.setProperty("--mine", solid(c));
     box.style.animation = "none"; box.offsetHeight; box.style.animation = "";
     $("swatch").style.background = cssColor(c);
@@ -186,6 +188,7 @@ function setMsg(t) { $("msg").textContent = t }
 function spin(e) {
     e && e.preventDefault();
     if (busy) return;
+    if (!$("rules").hidden) { setMsg("📋 Primero lee las instrucciones y toca \"De acuerdo\"."); return }
     const name = $("guest").value.trim().replace(/\s+/g, " ");
     if (!name) { setMsg("✏️ Primero escribe tu nombre."); $("guest").focus(); return }
     if (!cargado) { setMsg("⏳ Cargando la ruleta, intenta en un momento…"); return }
@@ -247,6 +250,12 @@ function runSpin(name, existing) {
         $("guest").value = "";
     });
 }
+$("agree").onclick = () => {
+    $("rules").hidden = true;
+    $("spin-form").hidden = false;
+    setMsg("");
+    $("guest").focus();
+};
 $("spin-form").addEventListener("submit", spin);
 $("hub").addEventListener("click", spin);
 $("respin").addEventListener("click", respin);
